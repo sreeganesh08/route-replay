@@ -1,17 +1,19 @@
 # Route Replay
 
-Route Replay explores how exit capacity changes pedestrian queues on a fictional campus. The first prototype compares 300 people using one exit with the same crowd split across two exits.
+Compare pedestrian queues on a fictional campus as 300 students leave through one exit or split between two exits.
 
-## Run the prototype
+## Run the visual replay
 
-Use Python 3.10 or newer. The simulation uses only the standard library.
+With Python 3.10 or newer, run:
 
 ```sh
-python simulation.py
+python simulation.py --html route-replay.html
 ```
 
-The script reports how long it takes everyone to clear the exits and the largest combined queue before exit service. The simulation also returns per-second queue sizes and cumulative exit counts for a future browser replay.
+Open `route-replay.html` in a browser. Play, pause, restart, or scrub both maps together. The dots represent groups of students and the exit labels show current queues.
+
+Run `python simulation.py` for the text summary. No third-party dependencies are required.
 
 ## Model assumptions
 
-Everyone starts walking at the same time. Each route has a fixed walking time and each exit serves a fixed number of people per second. The model does not account for changing walking speeds, shared walkways, or people switching routes. The campus and capacity values are illustrative.
+Everyone starts walking at once. Each route has a fixed walking time and an independent exit that serves a fixed number of people per second. The peak queue is measured just before each second's exit service. The fictional layout and capacities are illustrative. The model does not account for changing walking speeds, shared walkways, or people switching routes.

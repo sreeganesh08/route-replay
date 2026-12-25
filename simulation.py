@@ -39,11 +39,35 @@ def simulate(routes):
     return second, peak, frames
 
 
+SCENARIOS = {
+    "Main exit only": [(300, 20, 5)],
+    "Second exit open": [(180, 20, 5), (120, 28, 4)],
+}
+
+
+def render_html():
+    import json
+    from pathlib import Path
+
+    replays = []
+    for name, routes in SCENARIOS.items():
+        seconds, peak, frames = simulate(routes)
+        replays.append(dict(name=name, routes=routes, seconds=seconds, peak=peak,
+                            frames=frames))
+    template = Path(__file__).with_name("replay.html").read_text(encoding="utf-8")
+    return template.replace("__REPLAY_DATA__", json.dumps(replays))
+
+
 if __name__ == "__main__":
-    scenarios = {
-        "Main exit only": [(300, 20, 5)],
-        "Second exit open": [(180, 20, 5), (120, 28, 4)],
-    }
-    for name, routes in scenarios.items():
-        seconds, peak, _ = simulate(routes)
-        print(f"{name}: {seconds}s to clear, {peak} people in the peak queue")
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--html", type=Path, help="Write a standalone browser replay")
+    args = parser.parse_args()
+    if args.html:
+        args.html.write_text(render_html(), encoding="utf-8")
+    else:
+        for name, routes in SCENARIOS.items():
+            seconds, peak, _ = simulate(routes)
+            print(f"{name}: {seconds}s to clear, {peak} people in the peak queue")
