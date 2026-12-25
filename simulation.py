@@ -46,16 +46,9 @@ SCENARIOS = {
 
 
 def render_html():
-    import json
     from pathlib import Path
 
-    replays = []
-    for name, routes in SCENARIOS.items():
-        seconds, peak, frames = simulate(routes)
-        replays.append(dict(name=name, routes=routes, seconds=seconds, peak=peak,
-                            frames=frames))
-    template = Path(__file__).with_name("replay.html").read_text(encoding="utf-8")
-    return template.replace("__REPLAY_DATA__", json.dumps(replays))
+    return Path(__file__).with_name("replay.html").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -20,7 +20,13 @@ output{min-width:4ch;font-variant-numeric:tabular-nums}
 </style>
 <main>
 <h1>Route Replay</h1>
-<p>300 students leave a fictional campus. Compare how quickly they clear one exit versus two.</p>
+<p>Change the crowd size or open a second exit to compare the queues on a fictional campus.</p>
+<div class="controls">
+<label for="students">Students</label>
+<input id="students" type="range" min="10" max="600" step="10" value="300">
+<output id="count" for="students">300</output>
+<label><input id="second-exit" type="checkbox" checked> Open second exit in comparison</label>
+</div>
 <div class="controls">
 <button id="play">Play</button><button id="restart">Restart</button>
 <label for="time">Time</label><input id="time" type="range" min="0" value="0" step="1">
@@ -29,16 +35,39 @@ output{min-width:4ch;font-variant-numeric:tabular-nums}
 <div id="maps"></div>
 <p>Dots represent groups of students. Amber shows an exit queue and red marks queues above 80 people after service. The peak metric counts people waiting just before exit service.</p>
 </main>
-<script id="data" type="application/json">__REPLAY_DATA__</script>
 <script>
-const scenarios = JSON.parse(document.querySelector('#data').textContent);
+const students = document.querySelector('#students');
+const secondExit = document.querySelector('#second-exit');
+const count = document.querySelector('#count');
+const maps = document.querySelector('#maps');
+
+// Match the Python model: add arrivals, record the peak, then serve each queue.
+function simulate(name, routes, total) {
+  const queues = routes.map(() => 0);
+  const frames = [];
+  let exited = 0;
+  let peak = 0;
+  for (let second = 1; exited < total; second++) {
+    routes.forEach(([people, walk], index) => {
+      if (second === walk) queues[index] += people;
+    });
+    peak = Math.max(peak, queues.reduce((sum, queue) => sum + queue, 0));
+    routes.forEach(([, , capacity], index) => {
+      const served = Math.min(queues[index], capacity);
+      queues[index] -= served;
+      exited += served;
+    });
+    frames.push({exit_queues: [...queues], exited});
+  }
+  return {name, routes, total, frames, seconds: frames.length, peak};
+}
 const slider = document.querySelector('#time');
 const play = document.querySelector('#play');
-const end = Math.max(...scenarios.map(scenario => scenario.seconds));
-slider.max = end;
+let end = 0;
 let timer = null;
+let views = [];
 
-const views = scenarios.map(scenario => {
+function makeView(scenario) {
   const panel = document.createElement('article');
   const title = document.createElement('h2');
   title.textContent = scenario.name;
@@ -52,9 +81,29 @@ const views = scenarios.map(scenario => {
   const result = document.createElement('p');
   result.textContent = 'Clears in ' + scenario.seconds + ' s · Peak queue ' + scenario.peak;
   panel.append(title, canvas, current, result);
-  document.querySelector('#maps').append(panel);
+  maps.append(panel);
   return {scenario, context: canvas.getContext('2d'), current};
-});
+}
+
+function refreshScenarios() {
+  const total = Number(students.value);
+  const main = secondExit.checked ? Math.round(total * 0.6) : total;
+  const comparison = secondExit.checked
+    ? [[main, 20, 5], [total - main, 28, 4]]
+    : [[total, 20, 5]];
+  const scenarios = [
+    simulate('Main exit only', [[total, 20, 5]], total),
+    simulate(secondExit.checked ? 'Second exit open' : 'Second exit closed', comparison, total),
+  ];
+  const time = Number(slider.value);
+  end = Math.max(...scenarios.map(scenario => scenario.seconds));
+  slider.max = end;
+  count.textContent = total;
+  maps.replaceChildren();
+  views = scenarios.map(makeView);
+  draw(Math.min(time, end));
+  if (time >= end) pause();
+}
 
 function draw(time) {
   slider.value = time;
@@ -62,7 +111,7 @@ function draw(time) {
   for (const {scenario, context: ctx, current} of views) {
     const frame = scenario.frames[Math.min(time, scenario.seconds) - 1];
     const queues = frame?.exit_queues ?? scenario.routes.map(() => 0);
-    current.textContent = (frame?.exited ?? 0) + ' / 300 exited · ' +
+    current.textContent = (frame?.exited ?? 0) + ' / ' + scenario.total + ' exited · ' +
       queues.reduce((sum, count) => sum + count, 0) + ' queued';
     ctx.clearRect(0, 0, 520, 280);
     ctx.strokeStyle = '#304a45';
@@ -90,7 +139,7 @@ function draw(time) {
       ctx.fillText('Hall ' + (i + 1), 41, y + 5);
       ctx.fillStyle = '#14231a';
       ctx.fillText(String(queue), 458, y + 5);
-      const dots = Math.ceil((time < walk ? people : queue) / 10);
+      const dots = Math.ceil((time < walk ? people : queue) / Math.max(10, Math.ceil(scenario.total / 35)));
       for (let dot = 0; dot < dots; dot++) {
         const front = time < walk ? 121 + (time / walk) * 310 : 430;
         const x = front - Math.floor(dot / 5) * 13;
@@ -122,6 +171,8 @@ play.addEventListener('click', () => {
 });
 slider.addEventListener('input', () => { pause(); draw(+slider.value); });
 document.querySelector('#restart').addEventListener('click', () => { pause(); draw(0); });
-draw(0);
+students.addEventListener('input', refreshScenarios);
+secondExit.addEventListener('change', refreshScenarios);
+refreshScenarios();
 </script>
 </html>

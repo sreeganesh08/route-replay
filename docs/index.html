@@ -20,7 +20,13 @@ output{min-width:4ch;font-variant-numeric:tabular-nums}
 </style>
 <main>
 <h1>Route Replay</h1>
-<p>300 students leave a fictional campus. Compare how quickly they clear one exit versus two.</p>
+<p>Change the crowd size or open a second exit to compare the queues on a fictional campus.</p>
+<div class="controls">
+<label for="students">Students</label>
+<input id="students" type="range" min="10" max="600" step="10" value="300">
+<output id="count" for="students">300</output>
+<label><input id="second-exit" type="checkbox" checked> Open second exit in comparison</label>
+</div>
 <div class="controls">
 <button id="play">Play</button><button id="restart">Restart</button>
 <label for="time">Time</label><input id="time" type="range" min="0" value="0" step="1">
@@ -29,16 +35,39 @@ output{min-width:4ch;font-variant-numeric:tabular-nums}
 <div id="maps"></div>
 <p>Dots represent groups of students. Amber shows an exit queue and red marks queues above 80 people after service. The peak metric counts people waiting just before exit service.</p>
 </main>
-<script id="data" type="application/json">[{"name":"Main exit only","routes":[[300,20,5]],"seconds":79,"peak":300,"frames":[{"second":1,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":2,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":3,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":4,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":5,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":6,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":7,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":8,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":9,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":10,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":11,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":12,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":13,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":14,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":15,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":16,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":17,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":18,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":19,"waiting_before_service":0,"exit_queues":[0],"exited":0},{"second":20,"waiting_before_service":300,"exit_queues":[295],"exited":5},{"second":21,"waiting_before_service":295,"exit_queues":[290],"exited":10},{"second":22,"waiting_before_service":290,"exit_queues":[285],"exited":15},{"second":23,"waiting_before_service":285,"exit_queues":[280],"exited":20},{"second":24,"waiting_before_service":280,"exit_queues":[275],"exited":25},{"second":25,"waiting_before_service":275,"exit_queues":[270],"exited":30},{"second":26,"waiting_before_service":270,"exit_queues":[265],"exited":35},{"second":27,"waiting_before_service":265,"exit_queues":[260],"exited":40},{"second":28,"waiting_before_service":260,"exit_queues":[255],"exited":45},{"second":29,"waiting_before_service":255,"exit_queues":[250],"exited":50},{"second":30,"waiting_before_service":250,"exit_queues":[245],"exited":55},{"second":31,"waiting_before_service":245,"exit_queues":[240],"exited":60},{"second":32,"waiting_before_service":240,"exit_queues":[235],"exited":65},{"second":33,"waiting_before_service":235,"exit_queues":[230],"exited":70},{"second":34,"waiting_before_service":230,"exit_queues":[225],"exited":75},{"second":35,"waiting_before_service":225,"exit_queues":[220],"exited":80},{"second":36,"waiting_before_service":220,"exit_queues":[215],"exited":85},{"second":37,"waiting_before_service":215,"exit_queues":[210],"exited":90},{"second":38,"waiting_before_service":210,"exit_queues":[205],"exited":95},{"second":39,"waiting_before_service":205,"exit_queues":[200],"exited":100},{"second":40,"waiting_before_service":200,"exit_queues":[195],"exited":105},{"second":41,"waiting_before_service":195,"exit_queues":[190],"exited":110},{"second":42,"waiting_before_service":190,"exit_queues":[185],"exited":115},{"second":43,"waiting_before_service":185,"exit_queues":[180],"exited":120},{"second":44,"waiting_before_service":180,"exit_queues":[175],"exited":125},{"second":45,"waiting_before_service":175,"exit_queues":[170],"exited":130},{"second":46,"waiting_before_service":170,"exit_queues":[165],"exited":135},{"second":47,"waiting_before_service":165,"exit_queues":[160],"exited":140},{"second":48,"waiting_before_service":160,"exit_queues":[155],"exited":145},{"second":49,"waiting_before_service":155,"exit_queues":[150],"exited":150},{"second":50,"waiting_before_service":150,"exit_queues":[145],"exited":155},{"second":51,"waiting_before_service":145,"exit_queues":[140],"exited":160},{"second":52,"waiting_before_service":140,"exit_queues":[135],"exited":165},{"second":53,"waiting_before_service":135,"exit_queues":[130],"exited":170},{"second":54,"waiting_before_service":130,"exit_queues":[125],"exited":175},{"second":55,"waiting_before_service":125,"exit_queues":[120],"exited":180},{"second":56,"waiting_before_service":120,"exit_queues":[115],"exited":185},{"second":57,"waiting_before_service":115,"exit_queues":[110],"exited":190},{"second":58,"waiting_before_service":110,"exit_queues":[105],"exited":195},{"second":59,"waiting_before_service":105,"exit_queues":[100],"exited":200},{"second":60,"waiting_before_service":100,"exit_queues":[95],"exited":205},{"second":61,"waiting_before_service":95,"exit_queues":[90],"exited":210},{"second":62,"waiting_before_service":90,"exit_queues":[85],"exited":215},{"second":63,"waiting_before_service":85,"exit_queues":[80],"exited":220},{"second":64,"waiting_before_service":80,"exit_queues":[75],"exited":225},{"second":65,"waiting_before_service":75,"exit_queues":[70],"exited":230},{"second":66,"waiting_before_service":70,"exit_queues":[65],"exited":235},{"second":67,"waiting_before_service":65,"exit_queues":[60],"exited":240},{"second":68,"waiting_before_service":60,"exit_queues":[55],"exited":245},{"second":69,"waiting_before_service":55,"exit_queues":[50],"exited":250},{"second":70,"waiting_before_service":50,"exit_queues":[45],"exited":255},{"second":71,"waiting_before_service":45,"exit_queues":[40],"exited":260},{"second":72,"waiting_before_service":40,"exit_queues":[35],"exited":265},{"second":73,"waiting_before_service":35,"exit_queues":[30],"exited":270},{"second":74,"waiting_before_service":30,"exit_queues":[25],"exited":275},{"second":75,"waiting_before_service":25,"exit_queues":[20],"exited":280},{"second":76,"waiting_before_service":20,"exit_queues":[15],"exited":285},{"second":77,"waiting_before_service":15,"exit_queues":[10],"exited":290},{"second":78,"waiting_before_service":10,"exit_queues":[5],"exited":295},{"second":79,"waiting_before_service":5,"exit_queues":[0],"exited":300}]},{"name":"Second exit open","routes":[[180,20,5],[120,28,4]],"seconds":57,"peak":260,"frames":[{"second":1,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":2,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":3,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":4,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":5,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":6,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":7,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":8,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":9,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":10,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":11,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":12,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":13,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":14,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":15,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":16,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":17,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":18,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":19,"waiting_before_service":0,"exit_queues":[0,0],"exited":0},{"second":20,"waiting_before_service":180,"exit_queues":[175,0],"exited":5},{"second":21,"waiting_before_service":175,"exit_queues":[170,0],"exited":10},{"second":22,"waiting_before_service":170,"exit_queues":[165,0],"exited":15},{"second":23,"waiting_before_service":165,"exit_queues":[160,0],"exited":20},{"second":24,"waiting_before_service":160,"exit_queues":[155,0],"exited":25},{"second":25,"waiting_before_service":155,"exit_queues":[150,0],"exited":30},{"second":26,"waiting_before_service":150,"exit_queues":[145,0],"exited":35},{"second":27,"waiting_before_service":145,"exit_queues":[140,0],"exited":40},{"second":28,"waiting_before_service":260,"exit_queues":[135,116],"exited":49},{"second":29,"waiting_before_service":251,"exit_queues":[130,112],"exited":58},{"second":30,"waiting_before_service":242,"exit_queues":[125,108],"exited":67},{"second":31,"waiting_before_service":233,"exit_queues":[120,104],"exited":76},{"second":32,"waiting_before_service":224,"exit_queues":[115,100],"exited":85},{"second":33,"waiting_before_service":215,"exit_queues":[110,96],"exited":94},{"second":34,"waiting_before_service":206,"exit_queues":[105,92],"exited":103},{"second":35,"waiting_before_service":197,"exit_queues":[100,88],"exited":112},{"second":36,"waiting_before_service":188,"exit_queues":[95,84],"exited":121},{"second":37,"waiting_before_service":179,"exit_queues":[90,80],"exited":130},{"second":38,"waiting_before_service":170,"exit_queues":[85,76],"exited":139},{"second":39,"waiting_before_service":161,"exit_queues":[80,72],"exited":148},{"second":40,"waiting_before_service":152,"exit_queues":[75,68],"exited":157},{"second":41,"waiting_before_service":143,"exit_queues":[70,64],"exited":166},{"second":42,"waiting_before_service":134,"exit_queues":[65,60],"exited":175},{"second":43,"waiting_before_service":125,"exit_queues":[60,56],"exited":184},{"second":44,"waiting_before_service":116,"exit_queues":[55,52],"exited":193},{"second":45,"waiting_before_service":107,"exit_queues":[50,48],"exited":202},{"second":46,"waiting_before_service":98,"exit_queues":[45,44],"exited":211},{"second":47,"waiting_before_service":89,"exit_queues":[40,40],"exited":220},{"second":48,"waiting_before_service":80,"exit_queues":[35,36],"exited":229},{"second":49,"waiting_before_service":71,"exit_queues":[30,32],"exited":238},{"second":50,"waiting_before_service":62,"exit_queues":[25,28],"exited":247},{"second":51,"waiting_before_service":53,"exit_queues":[20,24],"exited":256},{"second":52,"waiting_before_service":44,"exit_queues":[15,20],"exited":265},{"second":53,"waiting_before_service":35,"exit_queues":[10,16],"exited":274},{"second":54,"waiting_before_service":26,"exit_queues":[5,12],"exited":283},{"second":55,"waiting_before_service":17,"exit_queues":[0,8],"exited":292},{"second":56,"waiting_before_service":8,"exit_queues":[0,4],"exited":296},{"second":57,"waiting_before_service":4,"exit_queues":[0,0],"exited":300}]}]</script>
 <script>
-const scenarios = JSON.parse(document.querySelector('#data').textContent);
+const students = document.querySelector('#students');
+const secondExit = document.querySelector('#second-exit');
+const count = document.querySelector('#count');
+const maps = document.querySelector('#maps');
+
+// Match the Python model: add arrivals, record the peak, then serve each queue.
+function simulate(name, routes, total) {
+  const queues = routes.map(() => 0);
+  const frames = [];
+  let exited = 0;
+  let peak = 0;
+  for (let second = 1; exited < total; second++) {
+    routes.forEach(([people, walk], index) => {
+      if (second === walk) queues[index] += people;
+    });
+    peak = Math.max(peak, queues.reduce((sum, queue) => sum + queue, 0));
+    routes.forEach(([, , capacity], index) => {
+      const served = Math.min(queues[index], capacity);
+      queues[index] -= served;
+      exited += served;
+    });
+    frames.push({exit_queues: [...queues], exited});
+  }
+  return {name, routes, total, frames, seconds: frames.length, peak};
+}
 const slider = document.querySelector('#time');
 const play = document.querySelector('#play');
-const end = Math.max(...scenarios.map(scenario => scenario.seconds));
-slider.max = end;
+let end = 0;
 let timer = null;
+let views = [];
 
-const views = scenarios.map(scenario => {
+function makeView(scenario) {
   const panel = document.createElement('article');
   const title = document.createElement('h2');
   title.textContent = scenario.name;
@@ -52,9 +81,29 @@ const views = scenarios.map(scenario => {
   const result = document.createElement('p');
   result.textContent = 'Clears in ' + scenario.seconds + ' s · Peak queue ' + scenario.peak;
   panel.append(title, canvas, current, result);
-  document.querySelector('#maps').append(panel);
+  maps.append(panel);
   return {scenario, context: canvas.getContext('2d'), current};
-});
+}
+
+function refreshScenarios() {
+  const total = Number(students.value);
+  const main = secondExit.checked ? Math.round(total * 0.6) : total;
+  const comparison = secondExit.checked
+    ? [[main, 20, 5], [total - main, 28, 4]]
+    : [[total, 20, 5]];
+  const scenarios = [
+    simulate('Main exit only', [[total, 20, 5]], total),
+    simulate(secondExit.checked ? 'Second exit open' : 'Second exit closed', comparison, total),
+  ];
+  const time = Number(slider.value);
+  end = Math.max(...scenarios.map(scenario => scenario.seconds));
+  slider.max = end;
+  count.textContent = total;
+  maps.replaceChildren();
+  views = scenarios.map(makeView);
+  draw(Math.min(time, end));
+  if (time >= end) pause();
+}
 
 function draw(time) {
   slider.value = time;
@@ -62,7 +111,7 @@ function draw(time) {
   for (const {scenario, context: ctx, current} of views) {
     const frame = scenario.frames[Math.min(time, scenario.seconds) - 1];
     const queues = frame?.exit_queues ?? scenario.routes.map(() => 0);
-    current.textContent = (frame?.exited ?? 0) + ' / 300 exited · ' +
+    current.textContent = (frame?.exited ?? 0) + ' / ' + scenario.total + ' exited · ' +
       queues.reduce((sum, count) => sum + count, 0) + ' queued';
     ctx.clearRect(0, 0, 520, 280);
     ctx.strokeStyle = '#304a45';
@@ -90,7 +139,7 @@ function draw(time) {
       ctx.fillText('Hall ' + (i + 1), 41, y + 5);
       ctx.fillStyle = '#14231a';
       ctx.fillText(String(queue), 458, y + 5);
-      const dots = Math.ceil((time < walk ? people : queue) / 10);
+      const dots = Math.ceil((time < walk ? people : queue) / Math.max(10, Math.ceil(scenario.total / 35)));
       for (let dot = 0; dot < dots; dot++) {
         const front = time < walk ? 121 + (time / walk) * 310 : 430;
         const x = front - Math.floor(dot / 5) * 13;
@@ -122,6 +171,8 @@ play.addEventListener('click', () => {
 });
 slider.addEventListener('input', () => { pause(); draw(+slider.value); });
 document.querySelector('#restart').addEventListener('click', () => { pause(); draw(0); });
-draw(0);
+students.addEventListener('input', refreshScenarios);
+secondExit.addEventListener('change', refreshScenarios);
+refreshScenarios();
 </script>
 </html>
